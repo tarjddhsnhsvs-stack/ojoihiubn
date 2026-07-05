@@ -1,0 +1,926 @@
+/* General Styles */
+:root {
+    --primary-color: #4CAF50; /* Strong Green */
+    --secondary-color: #E8F5E9; /* Light Green */
+    --text-color: #333;
+    --white-color: #fff;
+    --border-color: #ddd;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --light-gray: #f8f9fa;
+    --dark-green: #388E3C; /* Darker Green for hover */
+    --icon-bg-color: #e0f2f1; /* A very light teal/green for icon background */
+    --icon-border-color: #b2dfdb; /* A slightly darker border for icons */
+    --accent-color-attractive: #FFD700; /* Gold/Yellow for attractive elements like cart/greeting */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-gray);
+    direction: rtl; /* Right-to-left for Arabic */
+    text-align: right; /* Align text to the right for Arabic */
+}
+
+/* Top Navigation Bar */
+.top-nav {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px var(--shadow-color);
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.nav-center {
+    flex-grow: 1;
+    text-align: center;
+}
+
+.pharmacy-owner-name { /* Style for "أحمد فتحي" */
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--white-color);
+}
+
+.greeting-text { /* Style for "صباح الخير" / "مساء الخير" */
+    font-size: 1.1em;
+    color: var(--accent-color-attractive);
+    font-weight: bold;
+}
+
+.cart-icon {
+    background: none;
+    border: none;
+    color: var(--accent-color-attractive);
+    font-size: 1.8em;
+    cursor: pointer;
+    position: relative;
+    padding: 5px;
+}
+
+.cart-count {
+    background-color: #dc3545;
+    color: var(--white-color);
+    border-radius: 50%;
+    padding: 2px 7px;
+    font-size: 0.7em;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    display: none;
+}
+
+/* Search Section - REMOVED COMPLETELY */
+
+/* Main Content Area */
+.main-content {
+    padding: 20px;
+}
+
+/* Pharmacy Image Banner (Slider) */
+.pharmacy-banner-container {
+    width: 100%;
+    height: 380px; /* Increased height for better visual impact on desktop */
+    margin-bottom: 25px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    position: relative;
+    background-color: var(--secondary-color);
+}
+
+.slider-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.slider-slides {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+    z-index: 1;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 2;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Captions with Glassmorphism */
+.slide-caption {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    left: 30px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 20px 25px;
+    border-radius: 12px;
+    color: #111;
+    z-index: 3;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+    max-width: 550px;
+    transform: translateY(20px);
+    transition: transform 0.8s ease-out;
+}
+
+.slide.active .slide-caption {
+    transform: translateY(0);
+}
+
+.slide-caption h3 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+    color: var(--primary-color);
+    font-weight: 800;
+}
+
+.slide-caption p {
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Navigation Buttons */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--primary-color);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    z-index: 10;
+    transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.slider-btn:hover {
+    background: var(--primary-color);
+    color: var(--white-color);
+    box-shadow: 0 6px 16px rgba(76, 175, 80, 0.4);
+}
+
+.prev-btn {
+    right: 25px;
+}
+
+.next-btn {
+    left: 25px;
+}
+
+.prev-btn:hover {
+    transform: translateY(-50%) scale(1.05) translateX(3px);
+}
+
+.next-btn:hover {
+    transform: translateY(-50%) scale(1.05) translateX(-3px);
+}
+
+/* Slider Dots / Pagination */
+.slider-dots {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 6px 12px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s, width 0.3s;
+}
+
+.dot.active {
+    background: var(--white-color);
+    width: 24px;
+    border-radius: 5px;
+}
+
+.dot:hover {
+    background: var(--white-color);
+    transform: scale(1.1);
+}
+
+/* Categories Section - Enlarged Tiles */
+.categories-section, .brands-section {
+    background-color: var(--white-color);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px var(--shadow-color);
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.categories-section h2, .brands-section h2 {
+    font-size: 1.6em;
+    color: var(--text-color);
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+.view-all-link {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95em;
+    display: flex;
+    align-items: center;
+}
+
+.view-all-link i {
+    margin-right: 5px;
+}
+
+.category-grid, .brand-grid {
+    display: grid;
+    /* On larger screens, aim for 3 columns, then 2 on smaller phones */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Increased min-width for tiles */
+    gap: 15px;
+}
+
+.category-tile {
+    background-color: var(--white-color);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 170px; /* Increased height for larger appearance */
+}
+
+.category-tile:hover {
+    transform: translateY(-5px);
+}
+
+.tile-icon-wrapper {
+    width: 150px; /* Larger icon wrapper */
+    height: 150px;
+    background-color: var(--icon-bg-color);
+    border: 1px solid var(--icon-border-color);
+    border-radius: 18%; /* For a "squircle" shape, adjust as desired (50% for perfect circle) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.category-tile:hover .tile-icon-wrapper {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border-color: var(--primary-color);
+}
+
+.tile-icon-wrapper img {
+    max-width: 150%;
+    max-height: 200%;
+    object-fit: contain;
+}
+
+.category-tile span {
+    font-size: 1.1em; /* Larger text */
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+/* Brand Tiles - Adjusted grid for 4 brands, larger as well */
+.brand-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); /* Adjusted min-width for 4 columns, larger */
+    gap: 15px;
+}
+.brand-tile {
+    background-color: var(--white-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 160px; /* Increased height */
+}
+
+.brand-tile:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px var(--shadow-color);
+    border-color: var(--primary-color);
+}
+
+.brand-tile img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+/* Product Display Section - Card-like view */
+.products-display-section {
+    background-color: var(--light-gray); /* Background for the section */
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px var(--shadow-color);
+    margin-bottom: 20px;
+}
+
+.products-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.back-button {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-size: 1.8em;
+    cursor: pointer;
+    margin-left: 15px;
+    transition: color 0.3s ease;
+}
+
+.back-button:hover {
+    color: var(--dark-green);
+}
+
+.products-header h2 {
+    color: var(--primary-color);
+    font-size: 1.8em;
+    flex-grow: 1;
+}
+
+.product-list-container {
+    display: grid;
+    /* Default to 2 columns on phones, 3+ on larger screens */
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); /* Min-width for each product card */
+    gap: 15px; /* Space between cards */
+}
+
+.product-card {
+    background-color: var(--white-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px var(--shadow-color);
+    text-align: center; /* Center content within the card */
+    padding: 10px;
+    display: flex;
+    flex-direction: column; /* Stack image, details, price, button vertically */
+    justify-content: space-between; /* Space out content nicely */
+    height: auto; /* Allow height to adjust to content */
+    min-height: 250px; /* Minimum height for consistent look */
+}
+
+.product-card img {
+    max-width: 100%; /* Image fills card width */
+    height: 150px; /* Fixed height for consistency */
+    object-fit: contain; /* Ensure full image is visible */
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-color); /* Separator below image */
+    padding-bottom: 10px;
+}
+
+.product-card-details { /* Container for name and description */
+    flex-grow: 1; /* Allows details to take available space */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center text vertically if content is short */
+    margin-bottom: 10px;
+}
+
+.product-card h3 {
+    font: size 1px;
+    color: var(--text-color);
+    margin-bottom: 5px;
+    min-height: 2.8em; /* Ensure space for 2 lines */
+    overflow: hidden; /* Hide overflow for long names */
+    text-overflow: ellipsis; /* Add ellipsis for overflow */
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Limit to 2 lines */
+    -webkit-box-orient: vertical;
+}
+
+.product-card p {
+    font-size: 0.85em; /* Slightly larger description */
+    color: #666;
+    margin-bottom: 5px;
+    min-height: 2.4em; /* Ensure space for 2 lines */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Limit to 2 lines */
+    -webkit-box-orient: vertical;
+}
+
+.product-card .price {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 15px; /* Space above button */
+    white-space: nowrap; /* Keep price on one line */
+    text-align: center; /* Center price */
+}
+
+.add-to-cart-btn {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border: none;
+    padding: 10px 15px; /* Adjust padding */
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    width: 100%; /* Full width button */
+    white-space: nowrap;
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--dark-green);
+}
+
+/* Shopping Cart Modal - with quantity buttons */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto;
+    padding: 25px;
+    border: 1px solid #888;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.close-button {
+    color: #aaa;
+    float: left;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--text-color);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-content h2 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.cart-items {
+    min-height: 50px;
+    margin-bottom: 15px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--light-gray);
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.cart-item-info {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.cart-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-left: 10px;
+}
+
+.cart-item-details {
+    flex-grow: 1;
+}
+
+.cart-item-details h4 {
+    margin: 0 0 5px 0;
+    color: var(--text-color);
+    font-size: 1em;
+}
+
+.cart-item-details p {
+    margin: 0;
+    font-size: 0.85em;
+    color: #555;
+}
+
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.quantity-btn {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.quantity-btn:hover {
+    background-color: #d4edda;
+}
+
+.quantity-btn.minus {
+    border-radius: 0 5px 5px 0;
+}
+.quantity-btn.plus {
+    border-radius: 5px 0 0 5px;
+}
+
+.cart-item-quantity-input {
+    width: 40px;
+    text-align: center;
+    border: none;
+    padding: 5px 0;
+    font-size: 0.9em;
+    -moz-appearance: textfield;
+}
+.cart-item-quantity-input::-webkit-outer-spin-button,
+.cart-item-quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+.remove-from-cart-btn {
+    background-color: #dc3545;
+    color: var(--white-color);
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8em;
+    transition: background-color 0.3s ease;
+}
+
+.remove-from-cart-btn:hover {
+    background-color: #c82333;
+}
+
+#modal-empty-cart-message {
+    text-align: center;
+    color: #666;
+    padding: 20px;
+}
+
+.cart-summary {
+    text-align: left;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.cart-summary p {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.cart-summary .checkout-button {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    margin-bottom: 10px;
+}
+
+.cart-summary .checkout-button:hover {
+    background-color: var(--dark-green);
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .pharmacy-banner-container {
+        height: 280px;
+        border-radius: 12px;
+    }
+    .slide-caption {
+        bottom: 20px;
+        right: 20px;
+        left: 20px;
+        padding: 12px 18px;
+        max-width: none;
+    }
+    .slide-caption h3 {
+        font-size: 1.3rem;
+        margin-bottom: 4px;
+    }
+    .slide-caption p {
+        font-size: 0.85rem;
+    }
+    .slider-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    .prev-btn {
+        right: 15px;
+    }
+    .next-btn {
+        left: 15px;
+    }
+    .pharmacy-owner-name {
+        font-size: 1.5em;
+    }
+    .greeting-text, .cart-icon {
+        font-size: 1.3em;
+    }
+    .category-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); /* Adjusted for tablets, 2-3 columns */
+    }
+    .category-tile {
+        height: 130px;
+    }
+    .tile-icon-wrapper {
+        width: 70px;
+        height: 70px;
+    }
+    .category-tile span {
+        font-size: 0.9em;
+    }
+    .brand-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* Adjusted for tablets */
+    }
+    .brand-tile {
+        height: 120px;
+    }
+    /* Product cards on tablets (aim for 2 columns) */
+    .product-list-container {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Min-width for 2 columns on tablets */
+        gap: 15px; /* Restore gap for card view */
+    }
+    .product-card {
+        padding: 10px;
+        min-height: 220px; /* Adjust min-height for tablets */
+    }
+    .product-card img {
+        height: 100px; /* Adjust image height for tablets */
+    }
+    .product-card h3 {
+        font-size: 1em;
+    }
+    .product-card p {
+        font-size: 0.8em;
+    }
+    .product-card .price {
+        font-size: 1.2em;
+    }
+    .add-to-cart-btn {
+        padding: 8px 15px;
+        font-size: 0.9em;
+    }
+    .modal-content {
+        margin: 5% auto;
+        width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    .pharmacy-banner-container {
+        height: 200px;
+        border-radius: 8px;
+    }
+    .slide-caption {
+        bottom: 12px;
+        right: 12px;
+        left: 12px;
+        padding: 8px 12px;
+        border-radius: 8px;
+    }
+    .slide-caption h3 {
+        font-size: 1.1rem;
+        margin-bottom: 2px;
+    }
+    .slide-caption p {
+        font-size: 0.75rem;
+    }
+    .slider-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 0.8rem;
+    }
+    .prev-btn {
+        right: 8px;
+    }
+    .next-btn {
+        left: 8px;
+    }
+    .slider-dots {
+        bottom: 8px;
+        padding: 4px 8px;
+        gap: 6px;
+    }
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+    .dot.active {
+        width: 18px;
+    }
+    .top-nav {
+        padding: 10px 15px;
+    }
+    .pharmacy-owner-name {
+        font-size: 1.3em;
+    }
+    .greeting-text, .cart-icon {
+        font-size: 1.1em;
+    }
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr); /* Force 2 columns on very small phones */
+        gap: 10px;
+    }
+    .category-tile {
+        height: 120px;
+        padding: 8px;
+    }
+    .tile-icon-wrapper {
+        width: 70px; /* Still decent size for mobile */
+        height: 70px;
+        border-radius: 15%;
+    }
+    .category-tile span {
+        font-size: 0.9em;
+    }
+    .brand-grid {
+        grid-template-columns: repeat(2, 1fr); /* Force 2 columns on very small phones */
+        gap: 10px;
+    }
+    .brand-tile {
+        height: 110px;
+        padding: 10px;
+    }
+    /* Product cards on mobile (single column) */
+    .product-list-container {
+        grid-template-columns: 1fr; /* Force single column on very small phones */
+        gap: 15px; /* Space between cards */
+    }
+    .product-card {
+        flex-direction: column; /* Stack vertically for single column */
+        align-items: center; /* Center horizontally */
+        text-align: center;
+        padding: 10px;
+        min-height: 200px; /* Adjust min-height for mobile */
+    }
+    .product-card img {
+        max-width: 100%; /* Image fills card width */
+        height: 100px; /* Adjust image height for mobile */
+        margin-bottom: 10px;
+        margin-left: 0; /* No left margin for centered image */
+    }
+    .product-card-details {
+        margin-bottom: 10px; /* Space below details */
+    }
+    .product-card h3 {
+        font-size: 1.1em;
+    }
+    .product-card p {
+        font-size: 0.85em;
+    }
+    .product-card .price {
+        font-size: 1.2em;
+        margin-right: 0; /* No right margin */
+        margin-bottom: 10px; /* Space above button */
+    }
+    .add-to-cart-btn {
+        padding: 8px 12px;
+        font-size: 0.9em;
+    }
+    .quantity-btn {
+        padding: 4px 8px;
+        font-size: 0.9em;
+    }
+    .cart-item-quantity-input {
+        width: 35px;
+        font-size: 0.8em;
+    }
+    .remove-from-cart-btn {
+        padding: 5px 8px;
+        font-size: 0.75em;
+    }
+}

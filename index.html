@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صيدلية أحمد فتحي | الرئيسية</title>
+    <meta name="description" content="صيدلية أحمد فتحي - نقدم لكم أفضل المنتجات الصحية والتجميلية بأسعار تنافسية. نعمل من أجل صحتكم وسلامتكم على مدار الساعة.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="site-header">
+        <div class="header-main">
+            <div class="header-right">
+                <div class="pharmacy-logo">
+                    <div class="logo-icon"><i class="fas fa-prescription-bottle-alt"></i></div>
+                    <span class="pharmacy-name">أحمد فتحي</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="greeting-badge">
+                    <span class="greeting-icon" id="greetingIcon">☀️</span>
+                    <span class="greeting-text" id="greetingText">صباح الخير</span>
+                </div>
+            </div>
+            <div class="header-left">
+                <button class="lang-toggle" id="langToggle">EN</button>
+                <button class="cart-btn" id="cartBtn" aria-label="Shopping Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge hidden" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-wrapper">
+            <div class="search-input-wrapper">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="mainSearchInput" placeholder="كيف يمكننا مساعدتك؟ ابحث عن منتج..." autocomplete="off">
+            </div>
+            <div class="search-results" id="searchResults">
+                <!-- Dynamic instant search results populated by script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Slider Section -->
+        <section class="slider-section">
+            <div class="slider-container">
+                <div class="slider-track" id="sliderTrack">
+                    <!-- Dynamic slides populated by script.js -->
+                </div>
+
+                <!-- Slider Navigation -->
+                <button class="slider-btn slider-prev" id="sliderPrev" aria-label="السابق">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="slider-btn slider-next" id="sliderNext" aria-label="التالي">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <!-- Slider Indicators -->
+                <div class="slider-dots" id="sliderDots">
+                    <!-- Dynamic dots populated by script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="section-block">
+            <div class="section-card">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-icon"><i class="fas fa-th-large"></i></span>
+                        <span id="categoriesTitle" data-t="categories">تسوق حسب الأقسام</span>
+                    </h2>
+                </div>
+                <div class="categories-grid" id="categoriesGrid">
+                    <!-- Dynamic category cards populated by script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Brands Section -->
+        <section class="section-block">
+            <div class="section-card">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-icon"><i class="fas fa-tags"></i></span>
+                        <span id="brandsTitle" data-t="brands">تسوق حسب العلامة التجارية</span>
+                    </h2>
+                </div>
+                <div class="brands-grid" id="brandsGrid">
+                    <!-- Dynamic brand cards populated by script.js -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 id="footerAboutTitle" data-t="footerAbout">عن الصيدلية</h4>
+                <p id="footerAboutText" data-t="footerAboutText">صيدلية أحمد فتحي - نقدم لكم أفضل المنتجات الصحية والتجميلية بأسعار تنافسية. نعمل من أجل صحتكم وسلامتكم على مدار الساعة.</p>
+            </div>
+            <div class="footer-section">
+                <h4 id="footerLinksTitle" data-t="footerLinks">روابط مهمة</h4>
+                <ul>
+                    <li data-t="footerLinkAbout">من نحن</li>
+                    <li data-t="footerLinkPolicy">سياسة الخصوصية</li>
+                    <li data-t="footerLinkTerms">الشروط والأحكام</li>
+                    <li data-t="footerLinkReturn">سياسة الإرجاع</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 id="footerContactTitle" data-t="footerContact">تواصل معنا</h4>
+                <div class="footer-contact-item">
+                    <i class="fas fa-phone contact-icon"></i>
+                    <span data-t="footerPhone">0501234567</span>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-envelope contact-icon"></i>
+                    <span data-t="footerEmail">info@ahmadftahy.com</span>
+                </div>
+                <div class="footer-contact-item">
+                    <i class="fas fa-clock contact-icon"></i>
+                    <span data-t="footerHours">24/7 على مدار الساعة</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright" id="footerCopyright" data-t="footerCopyright">
+                © 2024 صيدلية أحمد فتحي. جميع الحقوق محفوظة.
+            </div>
+            <div class="footer-made-with">
+                <span data-t="madeWith">صنع بكل</span> <i class="fas fa-heart heart"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Subcategory Popup (Modal) -->
+    <div class="modal-overlay" id="subcategoryOverlay">
+        <div class="subcategory-modal">
+            <div class="subcategory-modal-header">
+                <h3 id="subcategoryTitle">الفئات الفرعية</h3>
+                <button class="subcategory-close" id="subcategoryClose" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="subcategory-list" id="subcategoryList">
+                <!-- Dynamic subcategories list populated by script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Modal (Full Screen) -->
+    <div class="products-modal" id="productsModal">
+        <div class="products-modal-header">
+            <button class="products-back-btn" id="productsBack" aria-label="Back">
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <h2 class="products-modal-title" id="productsModalTitle">المنتجات</h2>
+            <button class="products-modal-close" id="productsClose" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="products-toolbar">
+            <input type="text" class="products-search" id="productsSearchInput" placeholder="البحث في المنتجات..." autocomplete="off">
+            <select class="products-sort" id="productsSortSelect">
+                <!-- Translated dynamically by script.js -->
+                <option value="default" data-ar="الترتيب الافتراضي" data-en="Default Sort">الترتيب الافتراضي</option>
+                <option value="price-low" data-ar="السعر: الأقل أولاً" data-en="Price: Low to High">السعر: الأقل أولاً</option>
+                <option value="price-high" data-ar="السعر: الأعلى أولاً" data-en="Price: High to Low">السعر: الأعلى أولاً</option>
+                <option value="name" data-ar="الاسم" data-en="Name">الاسم</option>
+            </select>
+        </div>
+        
+        <div class="products-grid-wrapper">
+            <div class="products-grid" id="productsGrid">
+                <!-- Dynamically populated product cards populated by script.js -->
+            </div>
+            <!-- Pagination Controls -->
+            <div class="pagination" id="productsPagination">
+                <!-- Populated by script.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Modal Overlay (Sidebar Slide in) -->
+    <div class="cart-modal-overlay" id="cartOverlay">
+        <div class="cart-modal">
+            <div class="cart-modal-header">
+                <h3>
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cartHeaderTitle">سلة التسوق</span>
+                </h3>
+                <button class="cart-modal-close" id="cartClose" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="cart-items-list" id="cartItemsList">
+                <!-- Cart items populated by script.js -->
+            </div>
+            
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span class="cart-total-label" id="cartTotalLabel">الإجمالي</span>
+                    <span class="cart-total-value" id="cartTotalValue">0.00 ر.س</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">
+                    <i class="fab fa-whatsapp whatsapp-icon"></i>
+                    <span>إتمام الشراء عبر واتساب</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Web Application Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
